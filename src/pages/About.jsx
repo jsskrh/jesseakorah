@@ -7,6 +7,7 @@ import data from "../data";
 
 const devArr = data.devList;
 const musicArr = data.musicList;
+const cloudArr = data.cloudList;
 
 const About = React.forwardRef((props, ref) => {
   const [windowSize, setWindowSize] = useState(getWindowSize());
@@ -16,6 +17,8 @@ const About = React.forwardRef((props, ref) => {
   const devLeftRef = useRef(null);
   const musicRef = useRef(null);
   const musicLeftRef = useRef(null);
+  const cloudRef = useRef(null);
+  const cloudLeftRef = useRef(null);
 
   useEffect(() => {
     currentPosRef.current = props.currentPos;
@@ -71,6 +74,8 @@ const About = React.forwardRef((props, ref) => {
     const context = ref.current;
     const devCat = devRef.current;
     const devCatLeft = devLeftRef.current;
+    const cloudCat = cloudRef.current;
+    const cloudCatLeft = cloudLeftRef.current;
     const musicCat = musicRef.current;
     const musicCatLeft = musicLeftRef.current;
 
@@ -82,6 +87,15 @@ const About = React.forwardRef((props, ref) => {
             start: "top 149px",
             end: "bottom-=345px top",
             pin: devCatLeft,
+          },
+        });
+
+        gsap.to(cloudCatLeft, {
+          scrollTrigger: {
+            trigger: cloudCat,
+            start: "top 180px",
+            end: "bottom-=413px top",
+            pin: cloudCatLeft,
           },
         });
 
@@ -100,6 +114,15 @@ const About = React.forwardRef((props, ref) => {
             start: "top 180px",
             end: "bottom-=478px top",
             pin: devCatLeft,
+          },
+        });
+
+        gsap.to(cloudCatLeft, {
+          scrollTrigger: {
+            trigger: cloudCat,
+            start: "top 180px",
+            end: "bottom-=555px top",
+            pin: cloudCatLeft,
           },
         });
 
@@ -137,6 +160,21 @@ const About = React.forwardRef((props, ref) => {
             <ListContainer listArr={devArr} row={true} />
           </div>
         </div>
+        <div className="about-category music" ref={cloudRef}>
+          <h1 className="list-title">Cloud</h1>
+          <div className="category-content">
+            <div className="section-left" ref={cloudLeftRef}>
+              <h3 className="left-title">CLOUD & DEVOPS</h3>
+              <p className="left-text">
+                I have practical, hands-on experience designing and maintaining
+                scalable cloud infrastructure. My focus is on building reliable,
+                cost-effective systems that automate workflows and support
+                high-performance applications.
+              </p>
+            </div>
+            <ListContainer listArr={cloudArr} row={true} />
+          </div>
+        </div>
         <div className="about-category music" ref={musicRef}>
           <h1 className="list-title">Music</h1>
           <div className="category-content">
@@ -154,7 +192,7 @@ const About = React.forwardRef((props, ref) => {
         </div>
         <div className="about-category books">
           <h1 className="list-title">Books</h1>
-          <div className="category-content">
+          {/* <div className="category-content">
             <div className="section-left">
               <h3 className="left-title">BOOKS</h3>
               <p className="left-text">
@@ -165,7 +203,7 @@ const About = React.forwardRef((props, ref) => {
               </p>
             </div>
             <div className="most-listened-songs section-right"></div>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>

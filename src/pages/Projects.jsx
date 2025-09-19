@@ -10,6 +10,11 @@ const Projects = React.forwardRef((props, ref) => {
     <div className="projects-page">
       <div className="page-content asscroll" ref={ref}>
         <div className="project-section">
+          <h2 className="list-title">Design & Develop</h2>
+          <ListContainer listArr={projectsObj.designDevelop} projects />
+        </div>
+
+        <div className="project-section second">
           <h2 className="list-title">Develop</h2>
           <ListContainer listArr={projectsObj.develop} projects />
         </div>
